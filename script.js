@@ -1,10 +1,8 @@
-
-// 1. Sample weather data (always stored in Celsius)
 const sampleWeather = {
   city: "Puttur, AP",
   current: {
     tempC: 31,
-    condition: "cloudy", // 'sunny', 'cloudy', or 'rain'
+    condition: "cloudy",
     humidity: 62,
     windKmh: 14
   },
@@ -21,22 +19,18 @@ const sampleWeather = {
 
 let unit = "C";
 
-// Helper: Convert Celsius to Fahrenheit
 function toFahrenheit(c) {
   return Math.round((c * 9) / 5 + 32);
 }
 
-// Helper: Format temperature in active unit
 function formatTemp(tempC) {
   return unit === "C" ? `${Math.round(tempC)}°C` : `${toFahrenheit(tempC)}°F`;
 }
 
-// Helper: Format forecast card temperature
 function formatShortTemp(tempC) {
   return unit === "C" ? `${Math.round(tempC)}°` : `${toFahrenheit(tempC)}°`;
 }
 
-// Helper: Return emoji based on weather condition
 function getWeatherEmoji(condition) {
   const key = condition.toLowerCase();
   if (key === "sunny") return "☀️";
@@ -45,7 +39,6 @@ function getWeatherEmoji(condition) {
   return "🌤️";
 }
 
-// Stretch Goal: Change page background based on current condition
 function updateBackground(condition) {
   const key = condition.toLowerCase();
   if (key === "sunny") {
@@ -56,8 +49,6 @@ function updateBackground(condition) {
     document.body.style.background = "linear-gradient(135deg, #4b6cb7 0%, #182848 100%)";
   }
 }
-
-// 2. Render Current Weather section
 function renderCurrent(data) {
   document.getElementById("city-name").textContent = data.city;
   document.getElementById("weather-condition").textContent =
@@ -66,10 +57,55 @@ function renderCurrent(data) {
   document.getElementById("current-temp").textContent = formatTemp(data.current.tempC);
   document.getElementById("humidity").textContent = `${data.current.humidity}%`;
   document.getElementById("wind-speed").textContent = `${data.current.windKmh} km/h`;
-
   updateBackground(data.current.condition);
 }
 
-// 3. Render 7-Day Forecast cards using JavaScript
 function renderForecast(days) {
-  const forecastRow = document.getElementById("forecast
+  const forecastRow = document.getElementById("forecast-row");
+  forecastRow.innerHTML = "";
+
+  days.forEach((day) => {
+    const dayName = new Date(day.date).toLocaleDateString("en-IN", { weekday: "short" });
+    const card = document.createElement("article");
+    card.className = "forecast-card";
+    card.innerHTML = `
+      <p class="day">${dayName}</p>
+      <span class="icon">${getWeatherEmoji(day.condition)}</span>
+      <p class="temps"><strong>${formatShortTemp(day.highC)}</strong> / ${formatShortTemp(day.lowC)}</p>
+    `;
+    forecastRow.appendChild(card);
+  });
+}
+
+function renderDashboard() {
+  renderCurrent(sampleWeather);
+  renderForecast(sampleWeather.daily);
+}
+
+const unitToggleBtn = document.getElementById("unit-toggle");
+unitToggleBtn.addEventListener("click", () => {
+  unit = unit === "C" ? "F" : "C";
+  unitToggleBtn.textContent = unit === "C" ? "Switch to °F" : "Switch to °C";
+  renderDashboard();
+});
+
+const searchForm = document.getElementById("search-form");
+const cityInput = document.getElementById("city-input");
+const searchMessage = document.getElementById("search-message");
+
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const typedCity = cityInput.value.trim();
+
+  if (typedCity === "") {
+    searchMessage.textContent = "Please enter a city name.";
+    return;
+  }
+
+  searchMessage.textContent = "";
+  sampleWeather.city = typedCity;
+  renderCurrent(sampleWeather);
+  cityInput.value = "";
+});
+
+renderDashboard();
