@@ -12,72 +12,38 @@
       <h1>WeatherNow</h1>
       <form class="search-form" id="search-form">
         <label for="city-input" class="visually-hidden">Search city</label>
-        <input type="text" id="city-input" placeholder="Enter city name (e.g., Puttur)..." required />
+        <input type="text" id="city-input" placeholder="Enter city name (e.g., Puttur)..." />
         <button type="submit">Search</button>
+        <button type="button" id="unit-toggle">°C / °F</button>
       </form>
+      <p id="search-message" style="color: #d9534f; font-size: 0.9rem; margin-top: 6px;"></p>
     </header>
 
     <main>
       <section class="current-weather-card" aria-label="Current Weather">
         <div class="current-info">
-          <h2 class="city-name">Puttur, AP</h2>
-          <p class="weather-condition">Partly Cloudy</p>
+          <h2 class="city-name" id="city-name">Puttur, AP</h2>
+          <p class="weather-condition" id="weather-condition">Partly Cloudy</p>
           <div class="temp-row">
-            <span class="weather-icon" role="img" aria-label="Partly Cloudy">⛅</span>
-            <span class="current-temp">31°C</span>
+            <span class="weather-icon" id="weather-icon" role="img" aria-label="Weather Icon">⛅</span>
+            <span class="current-temp" id="current-temp">31°C</span>
           </div>
         </div>
         <div class="weather-details">
           <div class="detail-item">
             <span class="label">Humidity</span>
-            <span class="value">62%</span>
+            <span class="value" id="humidity">62%</span>
           </div>
           <div class="detail-item">
             <span class="label">Wind Speed</span>
-            <span class="value">14 km/h</span>
+            <span class="value" id="wind-speed">14 km/h</span>
           </div>
         </div>
       </section>
 
       <section class="forecast-section" aria-label="7-Day Forecast">
         <h3>7-Day Forecast</h3>
-        <div class="forecast-row">
-          <article class="forecast-card">
-            <p class="day">Mon</p>
-            <span class="icon">☀️</span>
-            <p class="temps"><strong>33°</strong> / 24°</p>
-          </article>
-          <article class="forecast-card">
-            <p class="day">Tue</p>
-            <span class="icon">⛅</span>
-            <p class="temps"><strong>31°</strong> / 23°</p>
-          </article>
-          <article class="forecast-card">
-            <p class="day">Wed</p>
-            <span class="icon">🌦️</span>
-            <p class="temps"><strong>29°</strong> / 22°</p>
-          </article>
-          <article class="forecast-card">
-            <p class="day">Thu</p>
-            <span class="icon">⛈️</span>
-            <p class="temps"><strong>28°</strong> / 21°</p>
-          </article>
-          <article class="forecast-card">
-            <p class="day">Fri</p>
-            <span class="icon">⛅</span>
-            <p class="temps"><strong>30°</strong> / 22°</p>
-          </article>
-          <article class="forecast-card">
-            <p class="day">Sat</p>
-            <span class="icon">☀️</span>
-            <p class="temps"><strong>32°</strong> / 23°</p>
-          </article>
-          <article class="forecast-card">
-            <p class="day">Sun</p>
-            <span class="icon">☀️</span>
-            <p class="temps"><strong>34°</strong> / 24°</p>
-          </article>
-        </div>
+        <div class="forecast-row" id="forecast-row"></div>
       </section>
     </main>
   </div>
